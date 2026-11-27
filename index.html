@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaderisasi Aman</title>
+<style>
+:root{--bg:#f5f0e6;--card:#fff;--tx:#141414;--mut:#6b655c;--line:#ddd5c4;--yel:#f5b800;--red:#c62d23;--grn:#1f8f73;--inp:#faf7f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--card:#1f1f1f;--tx:#f5f0e6;--mut:#a9a39a;--line:#333;--inp:#111}}
+:root[data-theme="dark"]{--bg:#141414;--card:#1f1f1f;--tx:#f5f0e6;--mut:#a9a39a;--line:#333;--inp:#111}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,#111 14px 28px)}
+header{padding:14px 18px 6px;max-width:960px;margin:auto}
+.logo{font-weight:900;font-size:1.2rem}.logo s{color:var(--red);text-decoration-color:var(--yel);text-decoration-thickness:3px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+nav a{color:var(--tx);text-decoration:none;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.88rem}
+nav a.on{background:var(--yel);color:#111;font-weight:800;border-color:var(--yel)}
+main{max-width:960px;margin:auto;padding:8px 18px 40px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);margin:.3em 0 .1em;line-height:1.15}h2{margin:.2em 0 .4em;font-size:1.15rem}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.y{background:var(--yel);color:#111;border-color:var(--yel)}.r{background:var(--red);color:#fff;border-color:var(--red)}.g{background:var(--grn);color:#fff;border-color:var(--grn)}
+.big{font-size:2.3rem;font-weight:900;line-height:1}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--tx);font:inherit}
+textarea{min-height:100px}
+button{background:var(--yel);color:#111;border:0;padding:10px 20px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:14px;font:inherit;font-weight:800}
+.rate{display:flex;gap:6px;flex-wrap:wrap}.rate label{margin:0;border:1px solid var(--line);background:var(--inp);padding:6px 14px;border-radius:99px;cursor:pointer}
+.rate input{width:auto;margin-right:4px}
+.bar{background:var(--inp);border-radius:99px;height:12px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--yel)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.steps span{padding:6px 12px;border-radius:99px;background:var(--inp);color:var(--mut);border:1px solid var(--line)}.steps .on{background:var(--yel);color:#111;font-weight:800}
+.msg{padding:10px 14px;border-radius:10px;margin:10px 0;background:var(--grn);color:#fff}
+small,.mut{color:var(--mut)}footer{text-align:center;color:var(--mut);padding:16px;font-size:.85rem}
+.view{display:none}select.st{width:auto;margin-top:8px}.view.on{display:block}
+#gate{display:none}body.lock #gate{display:block}body.lock nav,body.lock main,body.lock footer{display:none}
+</style></head><body>
+<div class="stripe"></div>
+<header><div class="logo">KADERISASI <s>INTIMIDASI</s> AMAN</div>
+<div id="who" class="mut" style="display:none;margin-top:4px"></div>
+<nav id="nav"></nav></header>
+<section id="gate"><div style="max-width:460px;margin:24px auto;padding:0 18px"><h1>Masuk dulu</h1><p class="sub">Isi nama dan NIM sebelum mengakses web.</p>
+<form class="card" id="fG"><label>Nama lengkap</label><input name="nama" required minlength="3" autocomplete="name">
+<label>NIM</label><input name="nim" required inputmode="numeric" pattern="[0-9]{5,20}" title="Hanya angka, 5–20 digit" autocomplete="off">
+<button>Masuk</button><p id="gErr" class="mut"></p></form>
+<p class="mut"><small>Survei tetap anonim. Nama dan NIM hanya dilampirkan pada laporan yang tidak dikirim secara anonim dan pada pendaftaran mentoring.</small></p></div></section>
+<main>
+
+<section class="view" id="beranda">
+<h1>Kaderisasi, Bukan <span style="color:var(--red)">Intimidasi</span></h1>
+<p class="sub">Dari budaya tekanan ke pembinaan yang edukatif, aman, dan berbasis data.</p>
+<div class="grid">
+<div class="card y"><div class="big" id="nS">0</div>Responden survei</div>
+<div class="card r"><div class="big" id="nL">0</div>Laporan masuk</div>
+<div class="card g"><div class="big" id="nE">0</div>Laporan selesai</div></div>
+<div class="grid" style="margin-top:12px"><div class="card g"><div class="big" id="pB">0%</div>Kaderisasi berhasil</div><div class="card r"><div class="big" id="pG">0%</div>Kaderisasi gagal</div></div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h2>Rata-rata survei (1–5)</h2><small>Fisik, psikologis, akademik, senioritas: makin tinggi = tekanan makin besar. Transfer: makin tinggi = makin baik.</small><div id="bars"></div></div>
+<div class="card"><h2>Pengumuman</h2><p><b>Selamat datang di Kaderisasi Aman</b><br><span class="mut">Isi survei dan laporkan penyimpangan kapan saja. Laporan bisa anonim.</span></p>
+<p class="mut">Konsep 3T: Tertib Ibadah, Tertib Belajar, Tertib Organisasi.</p></div></div>
+</section>
+
+<section class="view" id="survei"><h1>Survei Kondisi Kader</h1><p class="sub">Anonim. 1 = sangat tidak setuju, 5 = sangat setuju.</p>
+<form class="card" id="fS"></form></section>
+
+<section class="view" id="lapor"><h1>Pelaporan</h1><p class="sub">Anonim atau teridentifikasi, lengkapi dengan bukti pendukung.</p>
+<form class="card" id="fL">
+<label>Apakah kaderisasi berjalan sesuai aturan?</label><div class="rate"><label><input type="radio" name="kat" value="Berjalan sesuai aturan" required>Berjalan sesuai aturan</label><label><input type="radio" name="kat" value="Tidak sesuai aturan" required>Tidak sesuai aturan</label></div>
+<div id="rinW" style="display:none"><label>Rincian</label><select name="rin" id="rin"></select></div>
+<label>Kronologi kejadian</label><textarea name="isi" required minlength="10" placeholder="Kapan, di mana, siapa yang terlibat, apa yang terjadi"></textarea>
+<label>Bukti pendukung (tautan)</label><input name="bukti" placeholder="https://...">
+<label><input type="checkbox" name="an" checked style="width:auto"> Kirim secara anonim</label>
+<button>Kirim laporan</button></form><div id="kode"></div>
+<h2 style="margin-top:22px">Cek status tiket</h2>
+<form class="card" id="fC"><input name="k" placeholder="KA-XXXXXX" required><button>Cek</button><div id="hasil"></div></form></section>
+
+<section class="view" id="materi"><h1>Bank Materi</h1><p class="sub">Transfer pengetahuan yang edukatif.</p>
+<div class="grid">
+<div class="card"><h2>1. Tertib Ibadah</h2>Pembiasaan ibadah dan nilai spiritual secara sukarela dan saling menghargai.</div>
+<div class="card"><h2>2. Tertib Belajar</h2>Budaya akademik, manajemen waktu, dan prestasi belajar tidak boleh terganggu kegiatan.</div>
+<div class="card"><h2>3. Tertib Organisasi</h2>Struktur, etika, dan prosedur organisasi, tanpa relasi kuasa berlebihan.</div>
+<div class="card"><h2>4. Kepemimpinan</h2>Berpikir kritis, memimpin dengan teladan, dan kolaborasi.</div></div></section>
+
+<section class="view" id="mentoring"><h1>Mentoring</h1><p class="sub">Senior sebagai mentor, kader sebagai mentee.</p>
+<form class="card" id="fM"><label>Nama</label><input name="n" required>
+<label>Daftar sebagai</label><select name="p"><option>Mentor</option><option>Mentee</option></select>
+<button>Daftar</button></form>
+<div class="grid" style="margin-top:12px"><div class="card"><h2>Mentor</h2><div id="lMo"></div></div><div class="card"><h2>Mentee</h2><div id="lMe"></div></div></div>
+<div class="card g" style="margin-top:12px"><h2>Pasangan</h2><div id="lP">Belum ada pasangan.</div></div></section>
+
+<section class="view" id="evaluasi"><h1>Evaluasi Kaderisasi</h1>
+<div class="card" id="hasilE" style="margin-bottom:12px"></div>
+<p class="mut">Hasil dihitung otomatis dari laporan yang masuk. Berhasil = laporan &ldquo;Berjalan sesuai aturan&rdquo;. Gagal = laporan &ldquo;Tidak sesuai aturan&rdquo;.</p></section>
+
+<section class="view" id="admin"><h1>Panel Admin</h1><p class="sub">Mode demo: hanya menampilkan laporan yang dikirim dari peramban ini.</p>
+<div id="aLogin"><form class="card" id="fA"><label>Sandi admin</label><div style="position:relative"><input type="password" name="p" id="aPw" required style="padding-right:52px"><button type="button" id="aEye" aria-label="Tampilkan atau sembunyikan sandi" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;padding:6px 10px;background:transparent;color:var(--tx);line-height:0"></button></div><button>Masuk</button><p id="aErr" class="mut"></p></form></div>
+<div id="aPanel" style="display:none"><button id="aOut" style="margin:0 0 6px">Keluar</button><input id="aCari" placeholder="Cari kode tiket (KA-XXXXXX)" style="margin:6px 0 4px"><p class="mut" id="aInfo"></p><div id="aList"></div><h2 style="margin-top:22px">Pendaftar mentoring</h2><div id="aMent"></div></div></section>
+</main>
+<footer>Kaderisasi, Bukan Intimidasi · Infografis Kelompok 3<br><span id="note">Data tersimpan di peramban Anda sendiri.</span></footer>
+<div class="stripe"></div>
+<script>
+const ASPEK=[["fisik","Fisik","Kegiatan membuat saya kelelahan atau cedera"],["psi","Psikologis","Saya merasa stres atau cemas"],["akd","Akademik","Kegiatan mengganggu belajar saya"],["sen","Senioritas","Senior bersikap berlebihan"],["trf","Transfer pengetahuan","Saya benar-benar belajar ilmu dan nilai organisasi"]];
+const TABS=[["beranda","Beranda"],["survei","Survei"],["lapor","Lapor"],["materi","Materi"],["mentoring","Mentoring"],["evaluasi","Evaluasi"],["admin","Admin"]];
+const RIN={"Berjalan sesuai aturan":["Kegiatan edukatif dan bermanfaat","Suasana aman dan nyaman","Senior membimbing dengan baik","Transfer ilmu berjalan baik"],"Tidak sesuai aturan":["Kekerasan fisik","Tekanan psikologis","Penyimpangan prosedur","Mengganggu perkuliahan","Lainnya"]};
+const POS=["Berjalan sesuai aturan","Kegiatan edukatif dan bermanfaat","Suasana aman dan nyaman","Senior membimbing dengan baik","Transfer ilmu berjalan baik"];
+const MST=["Menunggu","Diterima","Selesai"];
+const STATUS=["Diterima","Diverifikasi","Ditindaklanjuti","Selesai"];
+let mem={};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||mem[k]||[]}catch(e){return mem[k]||[]}};
+const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+const rateHTML=n=>[1,2,3,4,5].map(i=>`<label><input type="radio" name="${n}" value="${i}" required>${i}</label>`).join("");
+$("#nav").innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}</a>`).join("");
+$("#fS").innerHTML=ASPEK.map(a=>`<label>${a[1]}: ${a[2]}</label><div class="rate">${rateHTML(a[0])}</div>`).join("")+"<button>Kirim survei</button>";
+function show(){const h=(location.hash||"#beranda").slice(1);const id=TABS.some(t=>t[0]===h)?h:"beranda";
+document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t===id));
+if(id==="beranda")dash();if(id==="mentoring")ment();if(id==="admin")admin();if(id==="evaluasi")hasilEv();}
+function hasilEv(){const l=load("ka_l"),n=l.length;const b=l.filter(x=>POS.includes(x.kat)).length,g=n-b;const pb=n?Math.round(b/n*100):0,pg=n?100-pb:0;
+$("#hasilE").innerHTML=`<h2>Hasil Evaluasi Kaderisasi</h2><div class="grid"><div class="card g"><div class="big">${pb}%</div>Berhasil (${b} laporan)</div><div class="card r"><div class="big">${pg}%</div>Gagal (${g} laporan)</div></div><div class="bar" style="height:22px;margin-top:12px"><i style="width:${pb}%;background:var(--grn);float:left"></i><i style="width:${pg}%;background:var(--red);float:left"></i></div>${n?"":"<p class='mut'>Belum ada laporan masuk. Persentase muncul setelah ada laporan.</p>"}`;}
+let adm=false;const ADMIN_SANDI="admin123";
+function admin(){$("#aLogin").style.display=adm?"none":"block";$("#aPanel").style.display=adm?"block":"none";if(!adm)return;const q=($("#aCari").value||"").trim().toUpperCase();$("#aInfo").textContent=load("ka_l").filter(x=>!x.lihat).length+" laporan belum dilihat";const l=load("ka_l");
+$("#aList").innerHTML=l.length?l.map((x,i)=>({x,i})).filter(o=>!q||o.x.kode.includes(q)).map(({x,i})=>`<div class="card" style="margin-top:10px"><b>${x.kode}</b> <span style="padding:2px 10px;border-radius:99px;font-size:.8rem;background:${x.lihat?"var(--grn)":"var(--red)"};color:#fff">${x.lihat?"Dilihat":"Belum dilihat"}</span> · ${esc(x.kat)}${x.rin?" · "+esc(x.rin):""} · <small>${x.t}</small><p>${esc(x.isi)}</p><small>Pelapor: ${x.an?"Anonim":"Teridentifikasi"+(x.pel?" ("+esc(x.pel.nama)+", NIM "+esc(x.pel.nim)+")":"")}${x.bukti?" · Bukti: "+esc(x.bukti):""}</small><br><select class="st" data-i="${i}">${STATUS.map((s,j)=>`<option value="${j}" ${j===x.st?"selected":""}>${s}</option>`).join("")}</select>${x.lihat?"":`<button data-v="${i}" style="margin:8px 0 0 8px;padding:6px 14px">Tandai dilihat</button>`}</div>`).join(""):"<p class='mut'>Belum ada laporan.</p>";
+const m=load("ka_m");$("#aMent").innerHTML=m.length?m.map((x,i)=>`<div class="card" style="margin-top:10px"><b>${esc(x.n)}</b> · ${esc(x.p)}${x.nim?" · NIM "+esc(x.nim):""}<br><select class="st" data-m="${i}">${MST.map((s,j)=>`<option value="${j}" ${j===(x.st||0)?"selected":""}>${s}</option>`).join("")}</select><input data-mm="${i}" value="${esc(x.msg||"")}" placeholder="Pesan balasan untuk pendaftar" style="margin-top:8px"></div>`).join(""):"<p class='mut'>Belum ada pendaftar.</p>";}
+$("#fA").onsubmit=e=>{e.preventDefault();if(new FormData(e.target).get("p")===ADMIN_SANDI){adm=true;e.target.reset();$("#aPw").type="password";$("#aEye").innerHTML=EYE_SHUT;$("#aErr").textContent="";admin();}else{$("#aErr").textContent="Sandi salah.";}};
+const SV=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const EYE_OPEN=SV('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>');
+const EYE_SHUT=SV('<path d="M2 9c3.5 6 16.5 6 20 0"/><line x1="12" y1="15.5" x2="12" y2="19"/><line x1="6.5" y1="13.5" x2="4.5" y2="16.5"/><line x1="17.5" y1="13.5" x2="19.5" y2="16.5"/>');
+$("#aEye").innerHTML=EYE_SHUT;
+$("#aEye").onclick=()=>{const i=$("#aPw"),t=i.type==="password";i.type=t?"text":"password";$("#aEye").innerHTML=t?EYE_OPEN:EYE_SHUT;};
+$("#aCari").oninput=admin;
+$("#aList").onclick=e=>{const i=e.target.dataset.v;if(i===undefined)return;const l=load("ka_l");if(l[+i]){l[+i].lihat=new Date().toLocaleString("id-ID");save("ka_l",l);admin();}};
+$("#aMent").onchange=e=>{const m=load("ka_m"),t=e.target;if(t.dataset.m!==undefined&&m[+t.dataset.m])m[+t.dataset.m].st=+t.value;else if(t.dataset.mm!==undefined&&m[+t.dataset.mm])m[+t.dataset.mm].msg=t.value;save("ka_m",m);};
+$("#aOut").onclick=()=>{adm=false;admin();};
+$("#aList").onchange=e=>{const l=load("ka_l");const i=+e.target.dataset.i;if(l[i]){l[i].st=+e.target.value;save("ka_l",l);}};
+function dash(){const s=load("ka_s"),l=load("ka_l");$("#nS").textContent=s.length;$("#nL").textContent=l.length;$("#nE").textContent=l.filter(x=>x.st===3).length;const eb=l.filter(x=>POS.includes(x.kat)).length,pb=l.length?Math.round(eb/l.length*100):0;$("#pB").textContent=pb+"%";$("#pG").textContent=(l.length?100-pb:0)+"%";
+$("#bars").innerHTML=ASPEK.map(a=>{const v=s.length?s.reduce((t,x)=>t+x[a[0]],0)/s.length:0;const c=a[0]==="trf"?"var(--grn)":(v>=3.5?"var(--red)":"var(--yel)");
+return `<p style="margin:10px 0 2px">${a[1]} <b>${v.toFixed(2)}</b></p><div class="bar"><i style="width:${v/5*100}%;background:${c}"></i></div>`}).join("");}
+function ment(){const m=load("ka_m"),mo=m.filter(x=>x.p==="Mentor"),me=m.filter(x=>x.p==="Mentee");
+const li=a=>a.map(x=>`<p>${esc(x.n)} <small>· ${MST[x.st||0]}</small>${x.msg?`<br><small>Balasan admin: ${esc(x.msg)}</small>`:""}</p>`).join("")||"<small>Belum ada.</small>";
+$("#lMo").innerHTML=li(mo);$("#lMe").innerHTML=li(me);
+const n=Math.min(mo.length,me.length);$("#lP").innerHTML=n?Array.from({length:n},(_,i)=>`<p>${esc(mo[i].n)} ➜ ${esc(me[i].n)}</p>`).join(""):"Belum ada pasangan.";}
+$("#fS").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),o={};ASPEK.forEach(a=>o[a[0]]=+f.get(a[0]));
+const s=load("ka_s");s.push(o);save("ka_s",s);e.target.reset();alert("Terima kasih, survei tercatat anonim.");location.hash="#beranda";};
+document.querySelectorAll('#fL input[name="kat"]').forEach(radio => {
+  radio.onchange = e => {
+    const val = e.target.value;
+    const rinSelect = $("#rin");
+    if (RIN[val]) {
+      rinSelect.innerHTML = RIN[val].map(x => `<option value="${x}">${x}</option>`).join("");
+      $("#rinW").style.display = "block";
+    }
+  };
+});
+
+$("#fL").onsubmit = e => {
+  e.preventDefault();
+  try {
+    const f = new FormData(e.target);
+    const kat = f.get("kat");
+    const isi = f.get("isi");
+
+    if (!kat) {
+      alert("Silakan pilih kategori laporan terlebih dahulu.");
+      return;
+    }
+    if (!isi || isi.trim().length < 10) {
+      alert("Kronologi kejadian minimal harus 10 karakter.");
+      return;
+    }
+
+    const kode = "KA-" + Math.random().toString(16).slice(2, 8).toUpperCase();
+    const l = load("ka_l");
+    l.push({
+      kode,
+      kat: kat,
+      rin: f.get("rin") || "",
+      isi: isi.trim(),
+      bukti: f.get("bukti") || "",
+      an: !!f.get("an"),
+      pel: f.get("an") ? null : getU(),
+      st: 0,
+      t: new Date().toLocaleString("id-ID")
+    });
+
+    save("ka_l", l);
+    e.target.reset();
+    $("#rinW").style.display = "none";
+    $("#kode").innerHTML = `<div class="card y" style="margin-top:12px"><b>Laporan diterima.</b> Simpan kode tiket Anda:<div class="big">${kode}</div></div>`;
+  } catch (err) {
+    alert("Terjadi kesalahan saat mengirim laporan: " + err.message);
+  }
+};
+$("#fC").onsubmit=e=>{e.preventDefault();const k=new FormData(e.target).get("k").trim().toUpperCase();const r=load("ka_l").find(x=>x.kode===k);
+$("#hasil").innerHTML=r?`<p><b>${r.kode}</b> · ${esc(r.kat)} · <small>${r.t}</small></p><div class="steps">${STATUS.map((s,i)=>`<span class="${i===r.st?"on":""}">${s}</span>`).join("")}</div><p>${r.lihat?"Sudah dilihat admin ("+r.lihat+")":"Belum dilihat admin"}</p>`:"<p>Kode tiket tidak ditemukan.</p>";};
+$("#fM").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const m=load("ka_m");m.push({n:f.get("n"),p:f.get("p"),nim:(getU()||{}).nim||""});save("ka_m",m);e.target.reset();e.target.n.value=(getU()||{}).nama||"";ment();};
+
+/* ===== Fitur baru: nama + NIM sebelum masuk ===== */
+function getU(){try{return JSON.parse(localStorage.getItem("ka_u"))||mem.ka_u||null}catch(e){return mem.ka_u||null}}
+function applyAuth(){const u=getU();document.body.classList.toggle("lock",!u);const w=$("#who");w.style.display=u?"block":"none";
+w.innerHTML=u?`Masuk sebagai <b>${esc(u.nama)}</b> · NIM ${esc(u.nim)} · <a href="#" id="keluar" style="color:var(--red)">Keluar</a>`:"";
+if(u){const n=$("#fM [name=n]");if(n&&!n.value)n.value=u.nama;show();}}
+$("#who").onclick=e=>{if(e.target.id==="keluar"){e.preventDefault();try{localStorage.removeItem("ka_u")}catch(_){}delete mem.ka_u;adm=false;applyAuth();}};
+$("#fG").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const u={nama:f.get("nama").trim().replace(/\s+/g," "),nim:f.get("nim").trim()};
+if(u.nama.length<3){$("#gErr").textContent="Nama minimal 3 karakter.";return}
+if(!/^\d{5,20}$/.test(u.nim)){$("#gErr").textContent="NIM harus berupa angka (5–20 digit).";return}
+mem.ka_u=u;try{localStorage.setItem("ka_u",JSON.stringify(u))}catch(_){}
+e.target.reset();$("#gErr").textContent="";applyAuth();};
+addEventListener("hashchange",show);applyAuth();
+</script></body></html>
